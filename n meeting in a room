@@ -1,0 +1,25 @@
+class Solution{
+   public static List<Integer> nmeeting(int[] start,int []end){
+    List<int[]> meeting=new ArrayList<>();
+    for(int i=0;i<start.length;i++){
+      meeting.add(new int[]{end[i],start[i],i+1});
+    }
+   meeting.sort(Comparator.comparingInt(a->a[0]));
+   int lastend=-1;
+List<Integer> result=new ArrayList<>();
+   for(int[]m:meeting){
+     if(m[1]>lastend){
+       result.add(m[2]);
+       lastend=m[0];
+     }
+   }
+return result;
+  }
+Time Complexity: O(N*logN) + O(N), We sort the entire start and end time array and then iterate over every interval one by one.
+Space Complexity: O(N), additional space used to store tuple of start time, end time and index.
+
+
+
+
+}
+
